@@ -995,7 +995,12 @@ function csvText(list){
   });
   return "﻿"+out.join("\r\n");
 }
-function csvFile(r){ return new File([csvText([r])],`BC${r.referentie||""}_${r.datum}.csv`,{type:"text/csv"}); }
+function rapNaam(r){ // unieke naam per dagboek: uitvoerdatum_BC-nummer_ploeg
+  const schoon=x=>String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+  let bc=String(r.referentie||"").trim().toUpperCase().replace(/\s+/g,""); bc=bc?(bc.startsWith("BC")?bc:"BC"+bc):"zonder-BC";
+  const pl=r.uitvoerder||(r.posten||[]).map(p=>p.uitvoerder).find(Boolean)||"zonder-ploeg";
+  return `${r.datum||iso(new Date())}_${schoon(bc)}_${schoon(pl)}`; }
+function csvFile(r){ return new File([csvText([r])],`${rapNaam(r)}.csv`,{type:"text/csv"}); }
 async function shareCsv(r,msgEl){
   const f=csvFile(r);
   try{ if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f], title:f.name}); return; } }
@@ -1007,8 +1012,8 @@ const waLink = r => "https://wa.me/?text="+encodeURIComponent(waText(r));
 let shareRep=null;
 function photoFiles(r){
   const out=[], mk=(id,name)=>{ const b=window.__blobs[id]; if(b) out.push(new File([b],name,{type:b.type||"image/jpeg"})); };
-  (r.posten||[]).forEach((p,pi)=>(p.fotos||[]).forEach((id,i)=>mk(id,`BC${r.referentie||""}_${r.datum}_post${pi+1}_${(p.activiteit||"").replace(/\W+/g,"")}_${i+1}.jpg`)));
-  (r.fotos||[]).forEach((id,i)=>mk(id,`BC${r.referentie||""}_${r.datum}_algemeen_${i+1}.jpg`));
+  (r.posten||[]).forEach((p,pi)=>(p.fotos||[]).forEach((id,i)=>mk(id,`${rapNaam(r)}_post${pi+1}_${(p.activiteit||"").replace(/\W+/g,"")}_${i+1}.jpg`)));
+  (r.fotos||[]).forEach((id,i)=>mk(id,`${rapNaam(r)}_algemeen_${i+1}.jpg`));
   return out; }
 function canShareFiles(r){ try{ const f=photoFiles(r); return f.length && navigator.canShare && navigator.canShare({files:f}); }catch(e){ return false; } }
 async function shareWithPhotos(r, msgEl){
