@@ -1,0 +1,237 @@
+{
+ "versie": 1,
+ "gemaakt": "2026-12-03T08:56:56.455Z",
+ "werven": [
+  {
+   "bc": "BC0010326",
+   "straat": "Chaussée d'Alsemberg",
+   "gemeente": "Sint-Gillis",
+   "osiris": "667781",
+   "status": "In uitvoering"
+  },
+  {
+   "bc": "BC0010325",
+   "straat": "Rue de Bonne",
+   "gemeente": "Sint-Jans-Molenbeek",
+   "osiris": "734970",
+   "status": "In uitvoering"
+  },
+  {
+   "bc": "BC0010324",
+   "straat": "Bonaventure",
+   "gemeente": "Jette",
+   "osiris": "813250 - 813067",
+   "status": "In uitvoering"
+  },
+  {
+   "bc": "BC0010320",
+   "straat": "Arbre Unique",
+   "gemeente": "Evere",
+   "osiris": "",
+   "status": "In uitvoering"
+  },
+  {
+   "bc": "BC0010316",
+   "straat": "Rue Emile Ferron",
+   "gemeente": "Sint-Gillis",
+   "osiris": "716593-787910-794460",
+   "status": "In uitvoering"
+  },
+  {
+   "bc": "BC0010315",
+   "straat": "Rue Emile Idiers",
+   "gemeente": "Oudergem",
+   "osiris": "695212",
+   "status": "In uitvoering"
+  },
+  {
+   "bc": "BC0010309",
+   "straat": "Lauriers Roses Clos",
+   "gemeente": "Evere",
+   "osiris": "628349",
+   "status": "In uitvoering"
+  },
+  {
+   "bc": "BC0010268",
+   "straat": "Avenue du Parc",
+   "gemeente": "Sint-Gillis",
+   "osiris": "517189",
+   "status": "In uitvoering"
+  },
+  {
+   "bc": "BC0010319",
+   "straat": "Edmond de Grimberghe",
+   "gemeente": "Sint-Jans-Molenbeek",
+   "osiris": "",
+   "status": "Uit te voeren"
+  },
+  {
+   "bc": "BC0010314",
+   "straat": "Avenue de L Hippodrome",
+   "gemeente": "Elsene",
+   "osiris": "",
+   "status": "Uit te voeren"
+  },
+  {
+   "bc": "BC0010313",
+   "straat": "Rue Jourdan",
+   "gemeente": "Sint-Gillis",
+   "osiris": "",
+   "status": "Uit te voeren"
+  },
+  {
+   "bc": "BC0010312",
+   "straat": "Chaussée de Wavre",
+   "gemeente": "Oudergem",
+   "osiris": "",
+   "status": "Uit te voeren"
+  },
+  {
+   "bc": "BC0010210",
+   "straat": "Avenue de L'Oud-Kapelleke",
+   "gemeente": "Evere",
+   "osiris": "399302 / 399298",
+   "status": "Signalisatieplan"
+  },
+  {
+   "bc": "BC0010178",
+   "straat": "Avenue Delleur",
+   "gemeente": "Watermaal-Bosvoorde",
+   "osiris": "",
+   "status": "Signalisatieplan"
+  },
+  {
+   "bc": "BC0010039",
+   "straat": "Gulden Sporenlaan",
+   "gemeente": "Elsene",
+   "osiris": "",
+   "status": "Signalisatieplan"
+  },
+  {
+   "bc": "BC0010033",
+   "straat": "Avenue du Champs de Repos 4",
+   "gemeente": "Evere",
+   "osiris": "",
+   "status": "Signalisatieplan"
+  },
+  {
+   "bc": "BC0010323",
+   "straat": "Avenue Paul Vanden Thoren",
+   "gemeente": "Oudergem",
+   "osiris": "820750",
+   "status": "Nog te vorderen"
+  },
+  {
+   "bc": "BC0010321",
+   "straat": "Avenue Jaak Pieter Balings",
+   "gemeente": "Jette",
+   "osiris": "606642",
+   "status": "Nog te vorderen"
+  },
+  {
+   "bc": "BC0010318",
+   "straat": "Industrie Quai",
+   "gemeente": "Sint-Jans-Molenbeek",
+   "osiris": "584970",
+   "status": "Nog te vorderen"
+  },
+  {
+   "bc": "BC0010317",
+   "straat": "Avenue Adolphe Buyl",
+   "gemeente": "Elsene",
+   "osiris": "769904",
+   "status": "Nog te vorderen"
+  },
+  {
+   "bc": "BC0010311",
+   "straat": "Chaussée d'Anvers",
+   "gemeente": "Brussel 2",
+   "osiris": "754530",
+   "status": "Nog te vorderen"
+  },
+  {
+   "bc": "BC0010307",
+   "straat": "Chaussée de Boondael",
+   "gemeente": "Elsene",
+   "osiris": "574651",
+   "status": "Nog te vorderen"
+  },
+  {
+   "bc": "BC0010304",
+   "straat": "Avenue Tervuren - Avenue de Putdael",
+   "gemeente": "Sint-Pieters-Woluwe",
+   "osiris": "687828 - 696696",
+   "status": "Nog te vorderen"
+  },
+  {
+   "bc": "BC0010303",
+   "straat": "Rue de la Prairie",
+   "gemeente": "Sint-Joost-ten -Node",
+   "osiris": "667530 - 580399",
+   "status": "Nog te vorderen"
+  },
+  {
+   "bc": "BC0010296",
+   "straat": "Avenue E. Mounier - Prince Régent",
+   "gemeente": "Sint-Lambrechts-Woluwe",
+   "osiris": "691452",
+   "status": "Nog te vorderen"
+  },
+  {
+   "bc": "BC0010286",
+   "straat": "Rue du Portugal",
+   "gemeente": "Sint-Gillis",
+   "osiris": "667425",
+   "status": "Nog te vorderen"
+  },
+  {
+   "bc": "BC0010282",
+   "straat": "Francois Couteauxstraat",
+   "gemeente": "Jette",
+   "osiris": "424825",
+   "status": "Nog te vorderen"
+  },
+  {
+   "bc": "BC0010277",
+   "straat": "Welriekendedreef",
+   "gemeente": "Oudergem",
+   "osiris": "549218",
+   "status": "Nog te vorderen"
+  },
+  {
+   "bc": "BC0010171",
+   "straat": "Sterrenkundelaan",
+   "gemeente": "Sint-Joost-ten -Node",
+   "osiris": "370562",
+   "status": "Nog te vorderen"
+  },
+  {
+   "bc": "BC0010158",
+   "straat": "Jules Bordetlaan",
+   "gemeente": "Evere",
+   "osiris": "323484",
+   "status": "Nog te vorderen"
+  },
+  {
+   "bc": "BC0010102",
+   "straat": "Boulevard General Jaques",
+   "gemeente": "Elsene",
+   "osiris": "278522",
+   "status": "Nog te vorderen"
+  },
+  {
+   "bc": "BC0010080",
+   "straat": "Rue du Bourgmestre",
+   "gemeente": "Elsene",
+   "osiris": "186141",
+   "status": "Nog te vorderen"
+  },
+  {
+   "bc": "BC0010043",
+   "straat": "Bosstraat",
+   "gemeente": "Sint-Pieters-Woluwe",
+   "osiris": "",
+   "status": "Nog te vorderen"
+  }
+ ]
+}
