@@ -252,6 +252,7 @@ tr:last-child td{border-bottom:0}
       <div class="share-btns">
         <a class="btn wa" id="wa-link" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>Verstuur via WhatsApp</a>
         <button class="btn small" type="button" id="wa-share" hidden>Delen met foto's</button>
+        <button class="btn small" type="button" id="mail-send">Verstuur via mail</button>
         <button class="btn small" type="button" id="csv-share">CSV delen</button>
         <button class="btn small" type="button" id="wa-copy">Kopieer tekst</button>
         <button class="btn small" type="button" id="share-close">Sluiten</button>
@@ -395,6 +396,7 @@ tr:last-child td{border-bottom:0}
   <section id="view-cfg" class="lists" hidden>
     <label style="margin-bottom:10px">Jouw naam (staat in elk WhatsApp-bericht en parkeerverbod)<input id="c-naam" autocomplete="name" placeholder="bv. Cedric Laleman"></label>
     <div class="grid keep2" style="margin-bottom:14px"><label>Jouw gsm (parkeerverbod)<input id="c-tel" type="tel" autocomplete="tel" placeholder="04xx xx xx xx"></label><label>Jouw e-mail (parkeerverbod)<input id="c-mail" type="email" autocomplete="email" placeholder="voornaam.naam@besix.com"></label></div>
+    <div class="grid" style="margin-bottom:14px"><label>Mailadres voor de dagrapporten (projectopvolging)<input id="c-rapmail" type="email" inputmode="email" placeholder="lawrence@larabodd.com"><small style="display:block;margin-top:4px;opacity:.7">Naar dit adres gaat elk dagrapport met de knop “Verstuur via mail”. Wijzig dit alleen als de projectleider een ander adres opgeeft.</small></label></div>
     <p class="msg" style="margin-top:0">Eén waarde per lijn. Deze lijsten verschijnen als suggesties in het formulier van de werfleiders.</p>
     <div class="grid">
       <label class="full">Activiteiten<textarea id="c-activiteiten"></textarea></label>
@@ -917,12 +919,13 @@ function renderDetail(){
     ${r.opmerkingen?`<h4>Opmerkingen</h4><p>${esc(r.opmerkingen)}</p>`:""}
     ${(r.posten||[]).some(p=>(p.fotos||[]).length)?`<h4>Foto's per post</h4>`+(r.posten||[]).filter(p=>(p.fotos||[]).length).map(p=>`<p style="margin:8px 0 4px;font-weight:600">${esc(p.activiteit||"Post")}${uitvLabel(p)?" · "+esc(uitvLabel(p)):""}</p><div class="photos">${p.fotos.map((id,i)=>`<a class="ph" href="${esc(window.__blobUrl(id))}" target="_blank" rel="noopener"><img src="${esc(window.__blobUrl(id))}" alt="Foto ${esc(p.activiteit||"post")} ${i+1}" loading="lazy"></a>`).join("")}</div>`).join(""):""}
     ${(r.fotos||[]).length?`<h4>Algemene foto's</h4><div class="photos">${r.fotos.map((id,i)=>`<a class="ph" href="${esc(window.__blobUrl(id))}" target="_blank" rel="noopener"><img src="${esc(window.__blobUrl(id))}" alt="Werffoto ${i+1}" loading="lazy"></a>`).join("")}</div>`:""}
-    <div class="share-btns" style="margin-top:14px"><a class="btn small wa" href="${esc(waLink(r))}" target="_blank" rel="noopener">Verstuur via WhatsApp</a>${canShareFiles(r)?'<button class="btn small" type="button" id="d-share">Delen met foto\'s</button>':""}<button class="btn small" type="button" id="d-csv">CSV delen</button></div><p class="msg" id="d-share-msg" hidden></p>
+    <div class="share-btns" style="margin-top:14px"><a class="btn small wa" href="${esc(waLink(r))}" target="_blank" rel="noopener">Verstuur via WhatsApp</a>${canShareFiles(r)?'<button class="btn small" type="button" id="d-share">Delen met foto\'s</button>':""}<button class="btn small" type="button" id="d-mail">Verstuur via mail</button><button class="btn small" type="button" id="d-csv">CSV delen</button></div><p class="msg" id="d-share-msg" hidden></p>
     ${canChange?`<div class="confirm" style="margin-top:10px" id="d-act"><button class="btn small" type="button" id="d-edit">Bewerken</button><button class="btn small danger" type="button" id="d-del">Verwijderen</button></div>`:""}
   </div>`;
   $("#d-close").onclick=()=>{ openId=null; renderDetail(); };
   if($("#d-share")) $("#d-share").onclick=()=>shareWithPhotos(r,$("#d-share-msg"));
   $("#d-csv").onclick=()=>shareCsv(r,$("#d-share-msg"));
+  mailPrep(r); $("#d-mail").onclick=()=>mailRapport(r,$("#d-share-msg"));
   if(canChange){
     $("#d-edit").onclick=()=>{ editingId=r.id; fillForm(r); $("#edit-banner").hidden=false; show("new"); window.scrollTo({top:0}); };
     $("#d-del").onclick=()=>{
@@ -1008,6 +1011,28 @@ async function shareCsv(r,msgEl){
   try{ await downloads.save({filename:f.name,data:f}); if(msgEl){ msgEl.hidden=false; msgEl.className="msg ok"; msgEl.textContent="CSV opgeslagen in je downloads."; } }
   catch(e){ if(msgEl){ msgEl.hidden=false; msgEl.className="msg err"; msgEl.textContent="CSV maken lukte niet op dit toestel."; } }
 }
+// ---------- dagrapport via mail naar de projectopvolging: leesbare tekst + de csv-regels als ingepakt gegevensblok (WDB…:WDB)
+const RAPMAIL_STD="lawrence@larabodd.com";
+function rapMail(){ try{ return (localStorage.getItem("wd-off-rapmail")||"").trim()||RAPMAIL_STD; }catch(e){ return RAPMAIL_STD; } }
+const b64Bytes=u=>{ let s=""; for(let i=0;i<u.length;i+=0x8000) s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000)); return btoa(s); };
+const mailBlok=new Map(); // rapport-id -> gegevensblok (vooraf klaargezet, zodat de knop meteen het mailprogramma opent)
+function mailRuw(r){ return "WDB0:"+b64Bytes(new TextEncoder().encode(csvText([r])))+":WDB"; }
+async function mailPrep(r){
+  const k=r.id||rapNaam(r);
+  try{ if(typeof CompressionStream==="undefined") throw 0;
+    const st=new Blob([new TextEncoder().encode(csvText([r]))]).stream().pipeThrough(new CompressionStream("gzip"));
+    const u=new Uint8Array(await new Response(st).arrayBuffer()); mailBlok.set(k,"WDB1:"+b64Bytes(u)+":WDB"); }
+  catch(e){ try{ mailBlok.set(k,mailRuw(r)); }catch(_){} }
+}
+function mailOnderwerp(r){ return `[Werfdagboek] ${rapNaam(r)}${nm(r.auteur)?" - "+nm(r.auteur):""}`; }
+function mailRapport(r,msgEl){
+  const naar=rapMail(), k=r.id||rapNaam(r); let blok=mailBlok.get(k); if(!blok){ try{ blok=mailRuw(r); }catch(e){ blok=""; } }
+  let tekst=""; try{ tekst=waText(r).replace(/\*/g,""); }catch(e){} if(tekst.length>1400) tekst=tekst.slice(0,1400)+"\n…";
+  const body=`${tekst}\n\n--- gegevens voor de projectopvolging: niet wijzigen ---\n${blok}\n--- einde ---`;
+  const url=`mailto:${encodeURIComponent(naar)}?subject=${encodeURIComponent(mailOnderwerp(r))}&body=${encodeURIComponent(body)}`;
+  try{ location.href=url; if(msgEl){ msgEl.hidden=false; msgEl.className="msg ok"; msgEl.textContent=`Mail klaargezet voor ${naar}: tik in je mailprogramma op Verzenden.`; } }
+  catch(e){ if(msgEl){ msgEl.hidden=false; msgEl.className="msg err"; msgEl.textContent="Het mailprogramma openen lukte niet op dit toestel."; } }
+}
 const waLink = r => "https://wa.me/?text="+encodeURIComponent(waText(r));
 let shareRep=null;
 function photoFiles(r){
@@ -1021,9 +1046,10 @@ async function shareWithPhotos(r, msgEl){
   catch(e){ if(e&&e.name==="AbortError") return; if(msgEl){ msgEl.hidden=false; msgEl.className="msg err"; msgEl.textContent="Delen met foto's lukte niet op dit toestel. Gebruik de WhatsApp-knop en stuur de foto's apart."; } }
 }
 $("#wa-share").onclick=()=>shareRep&&shareWithPhotos(shareRep,$("#wa-msg"));
+$("#mail-send").onclick=()=>shareRep&&mailRapport(shareRep,$("#wa-msg"));
 $("#csv-share").onclick=()=>shareRep&&shareCsv(shareRep,$("#wa-msg"));
 function showShare(r){
-  shareRep=r; $("#wa-share").hidden=!canShareFiles(r);
+  shareRep=r; mailPrep(r); $("#wa-share").hidden=!canShareFiles(r);
   const t=waText(r);
   $("#wa-prev").textContent=t; $("#wa-link").href=waLink(r); $("#wa-msg").hidden=true;
   $("#share").hidden=false; window.scrollTo({top:0,behavior:"smooth"});
@@ -1114,7 +1140,7 @@ $("#cfg-save").onclick=async()=>{
   const m=$("#cfg-msg"); const data={};
   LIST_KEYS.forEach(k=>data[k]=[...new Set($("#c-"+k).value.split("\n").map(s=>s.trim()).filter(Boolean))]);
   const nv=$("#c-naam").value.trim(); window.__offline.setName(nv); myName=nv; renderWho();
-  try{ localStorage.setItem("wd-off-tel",$("#c-tel").value.trim()); localStorage.setItem("wd-off-mail",$("#c-mail").value.trim()); }catch(e){}
+  try{ localStorage.setItem("wd-off-tel",$("#c-tel").value.trim()); localStorage.setItem("wd-off-mail",$("#c-mail").value.trim()); localStorage.setItem("wd-off-rapmail",$("#c-rapmail").value.trim()); }catch(e){}
   try{ await db.doc("config/lijsten").set(data); m.className="msg ok"; m.textContent="Instellingen opgeslagen."; }
   catch(e){ m.className="msg err"; m.textContent="Opslaan lukte niet."; }
 };
@@ -1566,7 +1592,7 @@ renderList();
   if(user){
     const me=await user.me(); myId=me.id; iCanEdit=me.canEdit; myName=me.name||"";
     $("#tab-cfg").hidden=false; $("#c-naam").value=myName; renderWho();
-    try{ $("#c-tel").value=localStorage.getItem("wd-off-tel")||""; $("#c-mail").value=localStorage.getItem("wd-off-mail")||""; }catch(e){}
+    try{ $("#c-tel").value=localStorage.getItem("wd-off-tel")||""; $("#c-mail").value=localStorage.getItem("wd-off-mail")||""; $("#c-rapmail").value=rapMail(); }catch(e){}
     if(!myName){ show("cfg"); $("#c-naam").focus(); }
   }
   renderPhotos();
